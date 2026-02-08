@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for better UI */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Invoice specific styling */
+.invoice-font {
+  font-family: 'Libre Baskerville', serif;
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    margin: 0;
+    size: A4;
+  }
+
+  body {
+    background-color: white !important;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Only show the printable invoice */
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 10mm;
+    margin: 0;
+    background: white;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 9999;
+    /* Ensure content fits even with printer margins */
+    box-sizing: border-box;
+    transform: scale(0.98);
+    transform-origin: top left;
+    position: relative;
+    /* For watermark positioning */
+    overflow: hidden;
+  }
+
+  /* Reset duplicate borders or padding from the component */
+  #printable-invoice>div {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Hide UI elements specifically */
+  .no-print,
+  nav,
+  header,
+  button {
+    display: none !important;
+  }
+}

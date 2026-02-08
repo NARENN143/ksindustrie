@@ -1,0 +1,7 @@
+{
+  "name": "Copy of AutoPart Pro - Automotive Inventory & Billing",
+  "description": "A comprehensive automobile parts management software with role-based access, real-time inventory tracking, GST billing, and AI-powered demand forecasting.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
